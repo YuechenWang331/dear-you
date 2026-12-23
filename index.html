@@ -31,7 +31,7 @@
       href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@400..700&family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,300..800;1,9..144,0..100,0..1,300..800&family=JetBrains+Mono:wght@400..700&family=Outfit:wght@300..700&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700&family=Reenie+Beanie&family=Righteous&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@500..800&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-V--hHXus.js"></script>
+    <script type="module" crossorigin src="./assets/index-V--hHXus.js?v=zh2"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-q1to0QC6.css">
   </head>
   <body class="bg-[#F9F8F6] text-[#171614] antialiased selection:bg-[#171614] selection:text-[#F9F8F6]">
@@ -49,7 +49,7 @@ html:lang(zh) :is(nav,button,label){letter-spacing:normal}
 <div id="dy-lang" role="group" aria-label="Interface language"><button type="button" lang="en">EN</button><button type="button" lang="zh-CN">&#20013;&#25991;</button></div>
 <script>
 (() => {
-  const messages = {
+  const messages = {"Back to the front": "\u56de\u5230\u6b63\u9762", "Turn the card over": "\u7ffb\u5230\u80cc\u9762", "P.S. \u00b7 Scratch to reveal": "\u6084\u6084\u8bdd \u00b7 \u522e\u5f00\u770b\u770b", "P.S. \u00b7 A little game first?": "\u5148\u73a9\u4e2a\u5c0f\u6e38\u620f\u5427\uff1f", "Before the P.S. \u00b7": "\u522e\u5f00\u4e4b\u524d \u00b7", "Happy Birthday": "\u751f\u65e5\u5feb\u4e50", "Music box": "\u516b\u97f3\u76d2", "Jingle Bells": "\u94c3\u513f\u54cd\u53ee\u5f53", "Sleigh bells": "\u96ea\u6a47\u94c3", "Winter Lights": "\u51ac\u65e5\u706f\u706b", "Music box & soft pad": "\u516b\u97f3\u76d2\u4e0e\u67d4\u548c\u4f34\u594f", "Two Hearts": "\u4e24\u9897\u5fc3", "Romantic piano": "\u6d6a\u6f2b\u94a2\u7434", "Canon in D": "D\u5927\u8c03\u5361\u519c", "Wedding piano": "\u5a5a\u793c\u94a2\u7434\u66f2", "Auld Lang Syne": "\u53cb\u8c0a\u5730\u4e45\u5929\u957f", "Sunny Porch": "\u6674\u65e5\u95e8\u5eca", "Ukulele": "\u5c24\u514b\u91cc\u91cc", "Thank-You Note": "\u8c22\u8c22\u4f60", "Gentle acoustic guitar": "\u8f7b\u67d4\u6728\u5409\u4ed6", "Rising Light": "\u6668\u5149", "Inspirational piano": "\u52b1\u5fd7\u94a2\u7434\u66f2", "Quiet Morning": "\u6e05\u6668", "Soft piano": "\u8f7b\u67d4\u94a2\u7434", "Lullaby": "\u6447\u7bee\u66f2", "Moonlit Music Box": "\u6708\u5149\u516b\u97f3\u76d2", "A little spooky": "\u5fae\u5fae\u60ca\u609a", "3D Cake Preview": "\u7acb\u4f53\u86cb\u7cd5\u9884\u89c8", "Spin 360\u00b0 & tap candles": "\u62d6\u52a8\u65cb\u8f6c\uff0c\u8f7b\u70b9\u8721\u70db", "Tap to toggle tree lights": "\u8f7b\u70b9\u5f00\u5173\u6811\u706f", "Tap to free the bats": "\u8f7b\u70b9\u653e\u98de\u8759\u8760", "Tap to toggle lights": "\u8f7b\u70b9\u5f00\u5173\u706f\u5149", "Tap to open the envelope": "\u8f7b\u70b9\u62c6\u4fe1", "Tap to play": "\u8f7b\u70b9\u64ad\u653e", "Play again": "\u518d\u73a9\u4e00\u6b21", "Skip intro": "\u8df3\u8fc7\u5f00\u573a", "Open the letter": "\u6253\u5f00\u4fe1\u4ef6", "Tap to flip": "\u8f7b\u70b9\u7ffb\u9762", "Turn over": "\u7ffb\u5230\u80cc\u9762", "Scratch here": "\u522e\u5f00\u8fd9\u91cc",
 "Light every heart":"\u70b9\u4eae\u6bcf\u9897\u5fc3",
 "Polaroid develops":"\u62cd\u7acb\u5f97\u663e\u5f71",
 "Two hourglasses":"\u4e24\u4e2a\u6c99\u6f0f",
@@ -819,6 +819,7 @@ html:lang(zh) :is(nav,button,label){letter-spacing:normal}
       try {history.replaceState(history.state,'',current)} catch {}
     }
     for (const button of bar.children) button.setAttribute('aria-pressed',String(button.lang.startsWith(lang)));
+    if (manual) window.dispatchEvent(new Event("dy-language"));
     localize(root);
     position();
   }
